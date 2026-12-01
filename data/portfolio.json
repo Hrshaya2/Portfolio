@@ -12,6 +12,7 @@
     "fontFamily": "Inter",
     "showLoader": true,
     "showCursorGlow": true,
+    "showBinaryBg": true,
     "showScrollIndicator": true,
     "darkTheme": {
       "bg": "#0a192f",

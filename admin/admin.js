@@ -834,6 +834,7 @@
           </div>
         </div>
         <div class="grid-2">
+          ${toggleRowHtml('Hero 0/1 Binary Field', 'Interactive cursor-reactive 1 & 0 background animation in Hero', 'customization.showBinaryBg', c.showBinaryBg !== false)}
           ${toggleRowHtml('Page Loader Screen', 'Show animated spinner when page first loads', 'customization.showLoader', c.showLoader !== false)}
           ${toggleRowHtml('Desktop Cursor Glow', 'Subtle radial glow following mouse cursor', 'customization.showCursorGlow', c.showCursorGlow !== false)}
           ${toggleRowHtml('Hero Scroll Indicator', 'Show mouse scroll animation at bottom of hero', 'customization.showScrollIndicator', c.showScrollIndicator !== false)}

@@ -180,6 +180,12 @@
       cursorGlow.style.display = custom.showCursorGlow === false ? 'none' : '';
     }
 
+    // Hero Interactive 0/1 Binary Background toggle & palette sync
+    if (window.HeroBinaryBg) {
+      window.HeroBinaryBg.setEnabled(custom.showBinaryBg !== false);
+      window.HeroBinaryBg.refreshPalette();
+    }
+
     // Scroll indicator toggle
     const scrollIndicator = document.querySelector('.scroll-indicator');
     if (scrollIndicator) {

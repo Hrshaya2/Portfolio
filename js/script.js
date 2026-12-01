@@ -58,7 +58,9 @@ function initTheme() {
 }
 
 function updateThemeIcon(theme) {
+    if (!themeToggle) return;
     const icon = themeToggle.querySelector('i');
+    if (!icon) return;
     if (theme === 'light') {
         icon.classList.remove('fa-moon');
         icon.classList.add('fa-sun');
@@ -67,6 +69,7 @@ function updateThemeIcon(theme) {
         icon.classList.add('fa-moon');
     }
 }
+window.updateThemeIcon = updateThemeIcon;
 
 themeToggle.addEventListener('click', () => {
     const currentTheme = document.documentElement.getAttribute('data-theme');
@@ -192,24 +195,31 @@ backToTop.addEventListener('click', () => {
 // ===================================
 // Experience Tabs
 // ===================================
-tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        // Remove active class from all buttons
-        tabBtns.forEach(b => b.classList.remove('active'));
-        // Add active class to clicked button
-        btn.classList.add('active');
-        
-        // Hide all panels
-        experiencePanels.forEach(panel => panel.classList.remove('active'));
-        
-        // Show corresponding panel
-        const targetTab = btn.getAttribute('data-tab');
-        const targetPanel = document.getElementById(targetTab);
-        if (targetPanel) {
-            targetPanel.classList.add('active');
-        }
+function initExperienceTabs() {
+    const currentTabBtns = document.querySelectorAll('.tab-btn');
+    const currentPanels = document.querySelectorAll('.experience-panel');
+
+    currentTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active class from all buttons
+            currentTabBtns.forEach(b => b.classList.remove('active'));
+            // Add active class to clicked button
+            btn.classList.add('active');
+            
+            // Hide all panels
+            currentPanels.forEach(panel => panel.classList.remove('active'));
+            
+            // Show corresponding panel
+            const targetTab = btn.getAttribute('data-tab');
+            const targetPanel = document.getElementById(targetTab);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+        });
     });
-});
+}
+window.initExperienceTabs = initExperienceTabs;
+initExperienceTabs();
 
 // ===================================
 // Scroll Animations (Intersection Observer)
@@ -225,8 +235,6 @@ function initAnimations() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                // Optional: unobserve after animation
-                // observer.unobserve(entry.target);
             }
         });
     }, observerOptions);
@@ -236,6 +244,7 @@ function initAnimations() {
         observer.observe(el);
     });
 }
+window.initAnimations = initAnimations;
 
 // ===================================
 // Cursor Glow Effect (Desktop Only)

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portfolio Admin Panel</title>
+  <link rel="icon" type="image/png" href="/assets/images/favimage.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo">
+          <i class="fas fa-sliders-h"></i>
+        </div>
+        <h1>Portfolio Admin</h1>
+        <p>Sign in to manage content, media, and site customization.</p>
+      </div>
+
+      <div id="env-status" class="env-status"></div>
+
+      <form id="login-form" class="login-form">
+        <div class="field">
+          <label for="admin-password">Admin Password</label>
+          <div class="password-input-wrap">
+            <input type="password" id="admin-password" placeholder="Enter your admin password" autocomplete="current-password" required>
+            <button type="button" id="toggle-password" class="icon-btn" aria-label="Show password">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-full">
+          <i class="fas fa-lock-open"></i>
+          <span>Sign In</span>
+        </button>
+        <p id="login-error" class="form-error" hidden></p>
+      </form>
+
+      <div id="local-mode-box" class="local-mode-box" hidden>
+        <p><i class="fas fa-info-circle"></i> Running locally without Vercel API functions? You can still open the editor in Local Preview Mode to customize and export <code>data/portfolio.json</code>.</p>
+        <button type="button" id="enter-local-mode-btn" class="btn btn-outline btn-full">
+          <i class="fas fa-laptop-code"></i>
+          <span>Open Local Preview Mode</span>
+        </button>
+      </div>
+
+      <div class="login-footer">
+        <a href="/"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin App Shell -->
+  <div id="admin-app" class="admin-app" hidden>
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">HL</div>
+        <div>
+          <div class="brand-title">Portfolio CMS</div>
+          <div class="brand-sub" id="repo-badge">GitHub + Vercel</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard">
+          <i class="fas fa-chart-pie"></i><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="appearance">
+          <i class="fas fa-palette"></i><span>Theme &amp; Layout</span>
+        </button>
+        <button class="nav-item" data-tab="hero">
+          <i class="fas fa-home"></i><span>Hero &amp; Socials</span>
+        </button>
+        <button class="nav-item" data-tab="about">
+          <i class="fas fa-user"></i><span>About &amp; Skills</span>
+        </button>
+        <button class="nav-item" data-tab="experience">
+          <i class="fas fa-briefcase"></i><span>Experience</span>
+        </button>
+        <button class="nav-item" data-tab="certifications">
+          <i class="fas fa-certificate"></i><span>Certifications</span>
+        </button>
+        <button class="nav-item" data-tab="projects">
+          <i class="fas fa-code-branch"></i><span>Projects</span>
+        </button>
+        <button class="nav-item" data-tab="contact">
+          <i class="fas fa-envelope"></i><span>Contact &amp; Footer</span>
+        </button>
+        <button class="nav-item" data-tab="seo">
+          <i class="fas fa-cog"></i><span>General, SEO &amp; JSON</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" class="sidebar-link">
+          <i class="fas fa-external-link-alt"></i> View Live Site
+        </a>
+        <button type="button" id="logout-btn" class="sidebar-link danger">
+          <i class="fas fa-sign-out-alt"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <h2 id="current-tab-title">Dashboard</h2>
+            <span id="unsaved-badge" class="status-pill saved">
+              <i class="fas fa-check-circle"></i> All changes saved
+            </span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="preview-btn" class="btn btn-outline" title="Preview unsaved changes in a new tab">
+            <i class="fas fa-eye"></i>
+            <span>Live Preview</span>
+          </button>
+          <button type="button" id="publish-btn" class="btn btn-primary">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <span>Publish to Live</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area" id="content-area">
+        <!-- Rendered dynamically by admin.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="import-json-input" accept=".json,application/json" hidden>
+  <input type="file" id="asset-upload-input" accept=".png,.jpg,.jpeg,.webp,.gif,.svg,.ico,.pdf" hidden>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

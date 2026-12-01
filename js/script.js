@@ -138,6 +138,36 @@ window.addEventListener('scroll', () => {
 });
 
 // ===================================
+// iPhone Navbar Sliding Pill Indicator
+// ===================================
+const navPillIndicator = document.getElementById('nav-pill-indicator');
+
+function updateNavPillIndicator(targetLink) {
+    if (!navPillIndicator || !navMenu || window.innerWidth <= 992) return;
+    const activeLink = targetLink || navMenu.querySelector('.nav-link.active');
+    if (!activeLink || activeLink.offsetParent === null) {
+        navPillIndicator.style.opacity = '0';
+        return;
+    }
+    const menuRect = navMenu.getBoundingClientRect();
+    const linkRect = activeLink.getBoundingClientRect();
+    const offsetX = linkRect.left - menuRect.left - 4;
+    navPillIndicator.style.width = `${linkRect.width}px`;
+    navPillIndicator.style.transform = `translateX(${offsetX}px)`;
+    navPillIndicator.style.opacity = '1';
+}
+window.updateNavPillIndicator = updateNavPillIndicator;
+
+navLinks.forEach(link => {
+    link.addEventListener('mouseenter', () => updateNavPillIndicator(link));
+});
+if (navMenu) {
+    navMenu.addEventListener('mouseleave', () => updateNavPillIndicator());
+}
+window.addEventListener('resize', () => updateNavPillIndicator());
+window.addEventListener('load', () => setTimeout(() => updateNavPillIndicator(), 100));
+
+// ===================================
 // Active Navigation Link on Scroll
 // ===================================
 function updateActiveNavLink() {
@@ -156,6 +186,7 @@ function updateActiveNavLink() {
                     link.classList.add('active');
                 }
             });
+            updateNavPillIndicator();
         }
     });
 }

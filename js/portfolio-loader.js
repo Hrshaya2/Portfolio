@@ -131,7 +131,10 @@
         --font-primary: '${fontFamily}', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       }
       .navbar {
-        background-color: ${hexToRgba(darkBg, 0.85)};
+        background-color: ${hexToRgba(darkBg, 0.72)};
+      }
+      .navbar.scrolled {
+        background-color: ${hexToRgba(darkBg, 0.86)};
       }
       .cursor-glow {
         background: radial-gradient(circle, ${hexToRgba(darkPrimary, 0.09)} 0%, transparent 70%);
@@ -147,7 +150,10 @@
         --color-heading: ${lightHeading};
       }
       [data-theme="light"] .navbar {
-        background-color: ${hexToRgba(lightBg, 0.85)};
+        background-color: ${hexToRgba(lightBg, 0.76)};
+      }
+      [data-theme="light"] .navbar.scrolled {
+        background-color: ${hexToRgba(lightBg, 0.88)};
       }
       [data-theme="light"] .cursor-glow {
         background: radial-gradient(circle, ${hexToRgba(lightPrimary, 0.09)} 0%, transparent 70%);
@@ -692,6 +698,9 @@
     }
     if (typeof window.initAnimations === 'function') {
       window.initAnimations();
+    }
+    if (typeof window.updateNavPillIndicator === 'function') {
+      setTimeout(() => window.updateNavPillIndicator(), 80);
     }
   }
 

@@ -35,18 +35,16 @@
     <!-- Cursor Effect -->
     <div class="cursor-glow" id="cursor-glow"></div>
 
-    <!-- Navigation -->
+    <!-- Navigation (iPhone Dynamic Island Glass Style) -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#home" class="nav-logo">
+            <a href="#home" class="nav-logo" aria-label="Home">
+                <span class="island-dot" aria-hidden="true"></span>
                 <span class="logo-text">Harsha</span>
             </a>
             
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-                <span class="hamburger"></span>
-            </button>
-            
             <ul class="nav-menu" id="nav-menu">
+                <span class="nav-pill-indicator" id="nav-pill-indicator" aria-hidden="true"></span>
                 <li class="nav-item">
                     <a href="#home" class="nav-link active" data-section="home">Home</a>
                 </li>
@@ -65,12 +63,16 @@
                 <li class="nav-item">
                     <a href="#contact" class="nav-link" data-section="contact">Contact</a>
                 </li>
-                <li class="nav-item">
-                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                </li>
             </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -85,7 +87,7 @@
                 <div class="hero-content">
                     <div class="hero-image-wrapper fade-in">
                         <div class="hero-image">
-                            <img src="assets/images/profile.png" alt="Harsha Lakshitha - Full Stack Developer" id="profile-img">
+                            <img src="assets/images/profile-cutout.png" alt="Harsha Lakshitha - Full Stack Developer" id="profile-img">
                             <div class="image-border"></div>
                         </div>
                         <div class="status-badge">

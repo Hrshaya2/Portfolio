@@ -1,47 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Harsha Lakshitha - Full Stack Developer specializing in building exceptional digital experiences">
+    <meta name="description"
+        content="Portfolio of Harsha Lakshitha - Full Stack Developer specializing in building exceptional digital experiences">
     <meta name="keywords" content="developer, portfolio, web developer, full stack, frontend, backend">
     <meta name="author" content="Harsha Lakshitha">
-    
+
     <title>Harsha Lakshitha | Full Stack Developer</title>
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/favimage.png">
-    
+
     <!-- Google Fonts - Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-    <!-- Unique Cyber Binary Decode Preloader -->
-    <div class="loader" id="loader" aria-label="Loading portfolio">
-        <div class="loader-bg-grid" aria-hidden="true"></div>
+    <!-- Loader -->
+    <div class="loader" id="loader">
         <div class="loader-content">
-            <div class="loader-emblem">
-                <span class="loader-ring loader-ring-outer"></span>
-                <span class="loader-ring loader-ring-inner"></span>
-                <div class="loader-core">
-                    <span class="loader-monogram">&lt;HL/&gt;</span>
-                </div>
-            </div>
-            <div class="loader-decode" id="loader-decode">01001000 01001100</div>
-            <div class="loader-progress-wrap">
-                <div class="loader-progress-track">
-                    <div class="loader-progress-bar" id="loader-progress-bar"></div>
-                </div>
-                <span class="loader-percent" id="loader-percent">00%</span>
-            </div>
+            <div class="loader-spinner"></div>
+            <p>Loading...</p>
         </div>
     </div>
 
@@ -55,7 +45,7 @@
                 <span class="island-dot" aria-hidden="true"></span>
                 <span class="logo-text">Harsha</span>
             </a>
-            
+
             <ul class="nav-menu" id="nav-menu">
                 <span class="nav-pill-indicator" id="nav-pill-indicator" aria-hidden="true"></span>
                 <li class="nav-item">
@@ -91,7 +81,7 @@
 
     <!-- Main Content -->
     <main class="main-content">
-        
+
         <!-- Hero Section -->
         <section class="hero section" id="home">
             <canvas class="hero-binary-canvas" id="hero-binary-canvas" aria-hidden="true"></canvas>
@@ -100,7 +90,8 @@
                 <div class="hero-content">
                     <div class="hero-image-wrapper fade-in">
                         <div class="hero-image">
-                            <img src="assets/images/profile-cutout.png" alt="Harsha Lakshitha - Full Stack Developer" id="profile-img">
+                            <img src="assets/images/profile.png" alt="Harsha Lakshitha - Full Stack Developer"
+                                id="profile-img">
                             <div class="image-border"></div>
                         </div>
                         <div class="status-badge">
@@ -108,17 +99,17 @@
                             Available for work
                         </div>
                     </div>
-                    
+
                     <div class="hero-text">
                         <p class="hero-greeting fade-in">Hi, my name is</p>
                         <h1 class="hero-title fade-in">Harsha Lakshitha.</h1>
                         <h2 class="hero-subtitle fade-in">I build things for the web.</h2>
                         <p class="hero-description fade-in">
-                            I'm a full stack developer specializing in building exceptional digital experiences. 
-                            Currently, I'm focused on creating accessible, human-centered products that make 
+                            I'm a full stack developer specializing in building exceptional digital experiences.
+                            Currently, I'm focused on creating accessible, human-centered products that make
                             a difference.
                         </p>
-                        
+
                         <div class="hero-cta fade-in">
                             <a href="#projects" class="btn btn-primary">
                                 <span>View My Work</span>
@@ -129,15 +120,18 @@
                                 <i class="fas fa-download"></i>
                             </a>
                         </div>
-                        
+
                         <div class="hero-social fade-in">
-                            <a href="https://github.com/Hrshaya2" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                            <a href="https://github.com/Hrshaya2" target="_blank" rel="noopener noreferrer"
+                                aria-label="GitHub">
                                 <i class="fab fa-github"></i>
                             </a>
-                            <a href="https://www.linkedin.com/in/harsha-lakshitha/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <a href="https://www.linkedin.com/in/harsha-lakshitha/" target="_blank"
+                                rel="noopener noreferrer" aria-label="LinkedIn">
                                 <i class="fab fa-linkedin-in"></i>
                             </a>
-                            <a href="https://web.facebook.com/harshaya2" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <a href="https://web.facebook.com/harshaya2" target="_blank" rel="noopener noreferrer"
+                                aria-label="Facebook">
                                 <i class="fab fa-facebook"></i>
                             </a>
                             <a href="mailto:harshalakshitha001@gmail.com" aria-label="Email">
@@ -146,15 +140,16 @@
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <a href="#about" class="scroll-indicator" id="scroll-indicator" aria-label="Scroll to About section">
-                <span class="mouse">
-                    <span class="wheel"></span>
-                </span>
-                <span class="scroll-label">Scroll</span>
-                <i class="fas fa-chevron-down scroll-chevron"></i>
-            </a>
+                <div class="scroll-indicator">
+                    <div class="mouse">
+                        <div class="wheel"></div>
+                    </div>
+                    <span>Scroll Down</span>
+                </div>
+
+
+            </div>
         </section>
 
         <!-- About Section -->
@@ -164,22 +159,24 @@
                     <span class="title-number">01.</span>
                     About Me
                 </h2>
-                
+
                 <div class="about-content">
                     <div class="about-text fade-in">
                         <p>
                             I’m a Full-Stack Developer based in Sri Lanka with a passion for architecting scalable,
-                             high-performance web applications. My journey into the world of code started with a curiosity about 
-                             how things work on the internet, which led me to graduate from <a href="https://www.esu.lk/" class="inline-link">ESOFT University</a>
+                            high-performance web applications. My journey into the world of code started with a
+                            curiosity about
+                            how things work on the internet, which led me to graduate from <a href="https://www.esu.lk/"
+                                class="inline-link">ESOFT University</a>
                         </p>
                         <p>
-                            I've had the privilege of working at <a href="#" class="inline-link">a start-up</a>, 
-                            <a href="#" class="inline-link">a huge corporation</a>, and 
-                            <a href="#" class="inline-link">a digital agency</a>. My main focus these days is 
+                            I've had the privilege of working at <a href="#" class="inline-link">a start-up</a>,
+                            <a href="#" class="inline-link">a huge corporation</a>, and
+                            <a href="#" class="inline-link">a digital agency</a>. My main focus these days is
                             building accessible, inclusive products and digital experiences.
                         </p>
                         <p>Here are a few technologies I've been working with recently:</p>
-                        
+
                         <ul class="skills-list">
                             <li><i class="fas fa-caret-right"></i> JavaScript (ES6+)</li>
                             <li><i class="fas fa-caret-right"></i> TypeScript</li>
@@ -191,7 +188,7 @@
                             <li><i class="fas fa-caret-right"></i> Docker</li>
                         </ul>
                     </div>
-                    
+
                     <div class="about-image fade-in">
                         <div class="image-wrapper">
                             <img src="assets/images/about.jpeg" alt="Harsha Lakshitha working">
@@ -263,7 +260,7 @@
                     <span class="title-number">02.</span>
                     Where I've Worked
                 </h2>
-                
+
                 <div class="experience-content fade-in">
                     <div class="experience-tabs">
                         <button class="tab-btn active" data-tab="job4">Freelancer</button>
@@ -308,7 +305,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="resume-link fade-in">
                     <a href="assets/images/resume.pdf" class="btn btn-outline" target="_blank">
                         <span>View Full Résumé</span>
@@ -325,7 +322,7 @@
                     <span class="title-number">03.</span>
                     Certifications
                 </h2>
-                
+
                 <div class="certifications-grid">
                     <div class="cert-card fade-in">
                         <div class="cert-icon">
@@ -336,7 +333,8 @@
                             <p class="cert-issuer">University of Moratuwa</p>
                             <p class="cert-date"><i class="far fa-calendar-alt"></i> Issued: March 2024</p>
                             <p class="cert-id"><i class="fas fa-fingerprint"></i> Credential ID: II66T0QJcn</p>
-                            <a href="https://open.uom.lk/lms/mod/customcert/verify_certificate.php" class="cert-verify" target="_blank">
+                            <a href="https://open.uom.lk/lms/mod/customcert/verify_certificate.php" class="cert-verify"
+                                target="_blank">
                                 <i class="fas fa-external-link-alt"></i> Verify Certificate
                             </a>
                         </div>
@@ -344,13 +342,13 @@
                             <img src="assets/images/Moratuwa.png" alt="University of Moratuwa Badge">
                         </div>
                     </div>
-                    
+
                     <div class="cert-card fade-in">
                         <div class="cert-icon">
                             <i class="fas fa-university"></i>
                         </div>
                         <div class="cert-content">
-                        <h3>AI/ML Engineer</h3>
+                            <h3>AI/ML Engineer</h3>
                             <p class="cert-issuer">SLIIT</p>
                             <p class="cert-date"><i class="far fa-calendar-alt"></i> Issued: February 2026</p>
                             <p class="cert-id"><i class="fas fa-fingerprint"></i> Credential ID: wz5av4cqui</p>
@@ -362,7 +360,7 @@
                             <img src="assets/images/SLIIT.png" alt="SLIIT Badge">
                         </div>
                     </div>
-                    
+
                     <div class="cert-card fade-in">
                         <div class="cert-icon">
                             <i class="fas fa-fingerprint"></i>
@@ -391,10 +389,10 @@
                     <span class="title-number">04.</span>
                     Some Things I've Built
                 </h2>
-                
+
                 <!-- Featured Projects -->
                 <div class="featured-projects">
-                    
+
                     <article class="featured-project fade-in">
                         <div class="project-content">
                             <p class="project-overline">Featured Project</p>
@@ -403,9 +401,13 @@
                             </h3>
                             <div class="project-description">
                                 <p>
-                                    I developed a professional, responsive web platform for a healthcare service provider specializing in home nursing. 
-                                    The goal was to create a compassionate and trustworthy digital presence that allows families to easily explore medical services like wound care, physiotherapy, and medication management. 
-                                    I focused on building a clean UI/UX to ensure accessibility for all age groups and integrated a seamless consultation booking flow
+                                    I developed a professional, responsive web platform for a healthcare service
+                                    provider specializing in home nursing.
+                                    The goal was to create a compassionate and trustworthy digital presence that allows
+                                    families to easily explore medical services like wound care, physiotherapy, and
+                                    medication management.
+                                    I focused on building a clean UI/UX to ensure accessibility for all age groups and
+                                    integrated a seamless consultation booking flow
                                 </p>
                             </div>
                             <ul class="project-tech-list">
@@ -416,10 +418,12 @@
                                 <li>Redux</li>
                             </ul>
                             <div class="project-links">
-                                <a href="https://github.com/Hrshaya2/loyalhomenursingcare" target="_blank" aria-label="GitHub Repository">
+                                <a href="https://github.com/Hrshaya2/loyalhomenursingcare" target="_blank"
+                                    aria-label="GitHub Repository">
                                     <i class="fab fa-github"></i>
                                 </a>
-                                <a href="https://loyalhomenursingcare.page/" target="_blank" aria-label="Live Demo" class="live-link">
+                                <a href="https://loyalhomenursingcare.page/" target="_blank" aria-label="Live Demo"
+                                    class="live-link">
                                     <i class="fas fa-external-link-alt"></i>
                                     <span>Live Demo</span>
                                 </a>
@@ -432,7 +436,7 @@
                             </a>
                         </div>
                     </article>
-                    
+
                     <article class="featured-project fade-in">
                         <div class="project-content">
                             <p class="project-overline">Featured Project</p>
@@ -441,8 +445,10 @@
                             </h3>
                             <div class="project-description">
                                 <p>
-                                    LoadGod is a web-based heavy vehicle rental platform designed to address inefficiencies in construction, agriculture, and logistics industries. 
-                                    The system connects renters with vehicle owners, allowing them to book specialized vehicles such as excavators, trucks, tractors, and loaders.
+                                    LoadGod is a web-based heavy vehicle rental platform designed to address
+                                    inefficiencies in construction, agriculture, and logistics industries.
+                                    The system connects renters with vehicle owners, allowing them to book specialized
+                                    vehicles such as excavators, trucks, tractors, and loaders.
 
                                 </p>
                             </div>
@@ -453,7 +459,8 @@
                                 <li>Node.js</li>
                             </ul>
                             <div class="project-links">
-                                <a href="http://github.com/Hrshaya2/Loadgod2" target="_blank" aria-label="GitHub Repository">
+                                <a href="http://github.com/Hrshaya2/Loadgod2" target="_blank"
+                                    aria-label="GitHub Repository">
                                     <i class="fab fa-github"></i>
                                 </a>
                                 <a href="#" target="_blank" aria-label="Live Demo" class="live-link">
@@ -464,7 +471,8 @@
                         </div>
                         <div class="project-image">
                             <a href="#" target="_blank">
-                                <img src="assets/images/project2.png" alt="LoadGod – Heavy Vehicle Rental Platform Screenshot">
+                                <img src="assets/images/project2.png"
+                                    alt="LoadGod – Heavy Vehicle Rental Platform Screenshot">
                                 <div class="image-overlay"></div>
                             </a>
                         </div>
@@ -479,8 +487,10 @@
                             </h3>
                             <div class="project-description">
                                 <p>
-                                    LoadGod is a web-based heavy vehicle rental platform designed to address inefficiencies in construction, agriculture, and logistics industries. 
-                                    The system connects renters with vehicle owners, allowing them to book specialized vehicles such as excavators, trucks, tractors, and loaders.
+                                    LoadGod is a web-based heavy vehicle rental platform designed to address
+                                    inefficiencies in construction, agriculture, and logistics industries.
+                                    The system connects renters with vehicle owners, allowing them to book specialized
+                                    vehicles such as excavators, trucks, tractors, and loaders.
 
                                 </p>
                             </div>
@@ -491,7 +501,8 @@
                                 <li>Node.js</li>
                             </ul>
                             <div class="project-links">
-                                <a href="http://github.com/Hrshaya2/Loadgod2" target="_blank" aria-label="GitHub Repository">
+                                <a href="http://github.com/Hrshaya2/Loadgod2" target="_blank"
+                                    aria-label="GitHub Repository">
                                     <i class="fab fa-github"></i>
                                 </a>
                                 <a href="#" target="_blank" aria-label="Live Demo" class="live-link">
@@ -502,16 +513,17 @@
                         </div>
                         <div class="project-image">
                             <a href="#" target="_blank">
-                                <img src="assets/images/project2.png" alt="LoadGod – Heavy Vehicle Rental Platform Screenshot">
+                                <img src="assets/images/project2.png"
+                                    alt="LoadGod – Heavy Vehicle Rental Platform Screenshot">
                                 <div class="image-overlay"></div>
                             </a>
                         </div>
                     </article>
                 </div>
-                
+
                 <!-- Other Projects Grid -->
                 <h3 class="other-projects-title fade-in">Other Noteworthy Projects</h3>
-                
+
                 <div class="projects-grid">
                     <article class="project-card fade-in">
                         <div class="card-header">
@@ -531,7 +543,7 @@
                             <a href="#" target="_blank">Weather Dashboard</a>
                         </h4>
                         <p class="card-description">
-                            A weather application that displays current conditions and forecasts based on 
+                            A weather application that displays current conditions and forecasts based on
                             user location with beautiful visualizations.
                         </p>
                         <ul class="card-tech">
@@ -540,7 +552,7 @@
                             <li>Chart.js</li>
                         </ul>
                     </article>
-                    
+
                     <article class="project-card fade-in">
                         <div class="card-header">
                             <div class="folder-icon">
@@ -559,7 +571,7 @@
                             <a href="#" target="_blank">Recipe Finder</a>
                         </h4>
                         <p class="card-description">
-                            Search and discover recipes based on ingredients you have. Features include 
+                            Search and discover recipes based on ingredients you have. Features include
                             filtering by cuisine, diet, and cooking time.
                         </p>
                         <ul class="card-tech">
@@ -568,7 +580,7 @@
                             <li>CSS Grid</li>
                         </ul>
                     </article>
-                    
+
                     <article class="project-card fade-in">
                         <div class="card-header">
                             <div class="folder-icon">
@@ -587,7 +599,7 @@
                             <a href="#" target="_blank">Markdown Editor</a>
                         </h4>
                         <p class="card-description">
-                            A live markdown editor with preview, syntax highlighting, and export to 
+                            A live markdown editor with preview, syntax highlighting, and export to
                             PDF/HTML functionality.
                         </p>
                         <ul class="card-tech">
@@ -596,7 +608,7 @@
                             <li>highlight.js</li>
                         </ul>
                     </article>
-                    
+
                     <article class="project-card fade-in">
                         <div class="card-header">
                             <div class="folder-icon">
@@ -615,7 +627,7 @@
                             <a href="#" target="_blank">Expense Tracker</a>
                         </h4>
                         <p class="card-description">
-                            Track your daily expenses with categorization, charts, and monthly reports 
+                            Track your daily expenses with categorization, charts, and monthly reports
                             to help manage your finances better.
                         </p>
                         <ul class="card-tech">
@@ -624,7 +636,7 @@
                             <li>Recharts</li>
                         </ul>
                     </article>
-                    
+
                     <article class="project-card fade-in">
                         <div class="card-header">
                             <div class="folder-icon">
@@ -643,7 +655,7 @@
                             <a href="#" target="_blank">Quiz Application</a>
                         </h4>
                         <p class="card-description">
-                            An interactive quiz app with multiple categories, difficulty levels, 
+                            An interactive quiz app with multiple categories, difficulty levels,
                             score tracking, and leaderboard functionality.
                         </p>
                         <ul class="card-tech">
@@ -652,7 +664,7 @@
                             <li>SCSS</li>
                         </ul>
                     </article>
-                    
+
                     <article class="project-card fade-in">
                         <div class="card-header">
                             <div class="folder-icon">
@@ -671,7 +683,7 @@
                             <a href="#" target="_blank">Portfolio Template</a>
                         </h4>
                         <p class="card-description">
-                            A customizable portfolio template with dark/light mode, animations, 
+                            A customizable portfolio template with dark/light mode, animations,
                             and easy configuration options.
                         </p>
                         <ul class="card-tech">
@@ -692,16 +704,16 @@
                     <span class="title-number">05.</span>
                     Get In Touch
                 </h2>
-                
+
                 <div class="contact-content">
                     <div class="contact-text fade-in">
                         <h3>Let's Work Together</h3>
                         <p>
-                            I'm currently looking for new opportunities and my inbox is always open. 
-                            Whether you have a question, a project idea, or just want to say hi, 
+                            I'm currently looking for new opportunities and my inbox is always open.
+                            Whether you have a question, a project idea, or just want to say hi,
                             I'll try my best to get back to you!
                         </p>
-                        
+
                         <div class="contact-info">
                             <div class="contact-item">
                                 <i class="fas fa-envelope"></i>
@@ -716,12 +728,13 @@
                                 <a href="tel:+94787411299">+94 78 7411299</a>
                             </div>
                         </div>
-                        
+
                         <div class="contact-social">
                             <a href="https://github.com/Hrshaya2/" target="_blank" aria-label="GitHub">
                                 <i class="fab fa-github"></i>
                             </a>
-                            <a href="https://www.linkedin.com/in/harsha-lakshitha/" target="_blank" aria-label="LinkedIn">
+                            <a href="https://www.linkedin.com/in/harsha-lakshitha/" target="_blank"
+                                aria-label="LinkedIn">
                                 <i class="fab fa-linkedin-in"></i>
                             </a>
                             <a href="https://web.facebook.com/harshaya2/" target="_blank" aria-label="Facebook">
@@ -729,8 +742,9 @@
                             </a>
                         </div>
                     </div>
-                    
-                    <form action="https://api.web3forms.com/submit" class="contact-form fade-in" method="post" id="contact-form">
+
+                    <form action="https://api.web3forms.com/submit" class="contact-form fade-in" method="post"
+                        id="contact-form">
                         <input type="hidden" name="access_key" value="62619c02-f546-4c89-ab5f-2b6ffd3c9e0d">
                         <div class="form-group">
                             <label for="name">Name</label>
@@ -746,7 +760,8 @@
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Your message..." required></textarea>
+                            <textarea id="message" name="message" rows="5" placeholder="Your message..."
+                                required></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary">
                             <span>Send Message</span>
@@ -756,7 +771,7 @@
                 </div>
             </div>
         </section>
-        
+
     </main>
 
     <!-- Footer -->
@@ -767,7 +782,7 @@
                     <a href="#home" class="footer-logo">Harsha Lakshitha</a>
                     <p>Building digital experiences that make a difference.</p>
                 </div>
-                
+
                 <div class="footer-links">
                     <div class="footer-column">
                         <h4>Navigation</h4>
@@ -781,14 +796,17 @@
                     <div class="footer-column">
                         <h4>Social</h4>
                         <ul>
-                            <li><a href="https://github.com/Hrshaya2" target="_blank" aria-label="GitHub">GitHub</a></li>
-                            <li><a href="https://www.linkedin.com/in/harsha-lakshitha/" target="_blank" aria-label="LinkedIn">LinkedIn</a></li>
-                            <li><a href="https://web.facebook.com/harshaya2" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></li>
+                            <li><a href="https://github.com/Hrshaya2" target="_blank" aria-label="GitHub">GitHub</a>
+                            </li>
+                            <li><a href="https://www.linkedin.com/in/harsha-lakshitha/" target="_blank"
+                                    aria-label="LinkedIn">LinkedIn</a></li>
+                            <li><a href="https://web.facebook.com/harshaya2" target="_blank" rel="noopener noreferrer"
+                                    aria-label="Facebook">Facebook</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
                 <p>
                     Designed & Built by <a href="#home">Harsha Lakshitha</a>
@@ -806,8 +824,9 @@
     </button>
 
     <!-- JavaScript -->
-    <script src="js/script.js?v=4"></script>
-    <script src="js/hero-binary.js?v=2"></script>
+    <script src="js/script.js?v=3"></script>
+    <script src="js/hero-binary.js?v=1"></script>
     <script src="js/portfolio-loader.js?v=2"></script>
 </body>
+
 </html>

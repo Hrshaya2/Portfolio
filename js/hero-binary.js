@@ -347,7 +347,12 @@
       // Compute final visual alpha & color
       const breath = Math.sin(time * 1.1 + cell.phase) * 0.02;
       const e = cell.energy;
-      const idleAlpha = Math.max(0.02, cell.baseAlpha + breath) * (isLight ? 1.45 : 1.0);
+      // Smoothly taper binary opacity to 0 near bottom 24% of hero so Hero -> About has zero seam
+      const bottomRatio = cell.by / Math.max(1, height);
+      const bottomFade = bottomRatio > 0.76 ? Math.max(0, 1 - (bottomRatio - 0.76) / 0.24) : 1;
+      if (bottomFade <= 0.01) continue;
+
+      const idleAlpha = Math.max(0.02, cell.baseAlpha + breath) * (isLight ? 1.45 : 1.0) * bottomFade;
 
       if (e > 0.05) {
         const scale = 1 + e * 0.34;
@@ -365,11 +370,11 @@
           b = Math.round(pb + (255 - pb) * whiteMix);
         }
 
-        const alpha = Math.min(0.95, idleAlpha + e * (isLight ? 0.78 : 0.88));
+        const alpha = Math.min(0.95, (idleAlpha + e * (isLight ? 0.78 : 0.88)) * bottomFade);
         ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
 
         if (e > 0.42 && !isLight) {
-          ctx.shadowColor = `rgba(${pr}, ${pg}, ${pb}, ${e * 0.85})`;
+          ctx.shadowColor = `rgba(${pr}, ${pg}, ${pb}, ${e * 0.85 * bottomFade})`;
           ctx.shadowBlur = 10 * e;
         } else {
           ctx.shadowBlur = 0;
@@ -377,7 +382,7 @@
 
         ctx.fillText(cell.bit, cell.x, cell.y);
 
-        if (e > 0.55 && cell.bit === '1' && hotNodes.length < 28) {
+        if (e > 0.55 && cell.bit === '1' && bottomFade > 0.3 && hotNodes.length < 28) {
           hotNodes.push(cell);
         }
       } else {

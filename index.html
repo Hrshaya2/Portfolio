@@ -21,14 +21,27 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
-    <!-- Loader -->
-    <div class="loader" id="loader">
+    <!-- Unique Cyber Binary Decode Preloader -->
+    <div class="loader" id="loader" aria-label="Loading portfolio">
+        <div class="loader-bg-grid" aria-hidden="true"></div>
         <div class="loader-content">
-            <div class="loader-spinner"></div>
-            <p>Loading...</p>
+            <div class="loader-emblem">
+                <span class="loader-ring loader-ring-outer"></span>
+                <span class="loader-ring loader-ring-inner"></span>
+                <div class="loader-core">
+                    <span class="loader-monogram">&lt;HL/&gt;</span>
+                </div>
+            </div>
+            <div class="loader-decode" id="loader-decode">01001000 01001100</div>
+            <div class="loader-progress-wrap">
+                <div class="loader-progress-track">
+                    <div class="loader-progress-bar" id="loader-progress-bar"></div>
+                </div>
+                <span class="loader-percent" id="loader-percent">00%</span>
+            </div>
         </div>
     </div>
 
@@ -133,14 +146,15 @@
                         </div>
                     </div>
                 </div>
-                
-                <div class="scroll-indicator">
-                    <div class="mouse">
-                        <div class="wheel"></div>
-                    </div>
-                    <span>Scroll Down</span>
-                </div>
             </div>
+
+            <a href="#about" class="scroll-indicator" id="scroll-indicator" aria-label="Scroll to About section">
+                <span class="mouse">
+                    <span class="wheel"></span>
+                </span>
+                <span class="scroll-label">Scroll</span>
+                <i class="fas fa-chevron-down scroll-chevron"></i>
+            </a>
         </section>
 
         <!-- About Section -->
@@ -792,8 +806,8 @@
     </button>
 
     <!-- JavaScript -->
-    <script src="js/script.js?v=3"></script>
-    <script src="js/hero-binary.js?v=1"></script>
+    <script src="js/script.js?v=4"></script>
+    <script src="js/hero-binary.js?v=2"></script>
     <script src="js/portfolio-loader.js?v=2"></script>
 </body>
 </html>

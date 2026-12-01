@@ -24,15 +24,64 @@ const currentYear = document.getElementById('current-year');
 const profileImg = document.getElementById('profile-img');
 
 // ===================================
-// Page Loader
+// Unique Cyber Binary Decode Preloader
 // ===================================
-window.addEventListener('load', () => {
-    setTimeout(() => {
-        loader.classList.add('hidden');
-        document.body.classList.remove('no-scroll');
+function runBinaryBootLoader() {
+    if (!loader || loader.classList.contains('hidden')) {
         initAnimations();
-    }, 500);
-});
+        return;
+    }
+
+    const decodeEl = document.getElementById('loader-decode');
+    const barEl = document.getElementById('loader-progress-bar');
+    const pctEl = document.getElementById('loader-percent');
+    const targetText = 'HARSHA LAKSHITHA';
+    const binaryChars = '01';
+    const duration = 950; // Snappy ~0.95s boot decode
+    const startTime = performance.now();
+
+    function step(now) {
+        if (loader.classList.contains('hidden')) return;
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        // Smooth ease-out curve
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const pct = Math.round(eased * 100);
+
+        if (barEl) barEl.style.width = `${pct}%`;
+        if (pctEl) pctEl.textContent = `${String(pct).padStart(2, '0')}%`;
+
+        if (decodeEl) {
+            const revealedCount = Math.floor(eased * targetText.length);
+            let output = '';
+            for (let i = 0; i < targetText.length; i++) {
+                if (targetText[i] === ' ') {
+                    output += ' ';
+                } else if (i < revealedCount) {
+                    output += targetText[i];
+                } else {
+                    output += binaryChars[Math.floor(Math.random() * 2)];
+                }
+            }
+            decodeEl.textContent = output;
+        }
+
+        if (progress < 1) {
+            requestAnimationFrame(step);
+        } else {
+            if (decodeEl) decodeEl.textContent = targetText;
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                document.body.classList.remove('no-scroll');
+                initAnimations();
+            }, 180);
+        }
+    }
+
+    requestAnimationFrame(step);
+}
+
+window.addEventListener('load', runBinaryBootLoader);
 
 // ===================================
 // Set Current Year in Footer
@@ -132,6 +181,16 @@ window.addEventListener('scroll', () => {
         backToTop.classList.add('visible');
     } else {
         backToTop.classList.remove('visible');
+    }
+
+    // Gently hide floating scroll indicator once user starts scrolling
+    const scrollIndicator = document.getElementById('scroll-indicator');
+    if (scrollIndicator) {
+        if (scrollTop > 70) {
+            scrollIndicator.classList.add('scrolled-away');
+        } else {
+            scrollIndicator.classList.remove('scrolled-away');
+        }
     }
     
     lastScrollTop = scrollTop;
